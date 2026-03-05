@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souvik Daw - Portfolio</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        vsc: {
+                            bg: '#1f1f1f',
+                            sidebar: '#181818',
+                            activity: '#181818',
+                            tabArea: '#181818',
+                            tabActive: '#1f1f1f',
+                            tabInactive: '#181818',
+                            titlebar: '#181818',
+                            text: '#cccccc',
+                            textDim: '#969696',
+                            accent: '#007acc',
+                            border: '#2b2b2b',
+                            selection: '#264f78',
+                            hover: '#2a2d2e'
+                        },
+                        code: {
+                            keyword: '#c586c0',
+                            function: '#dcdcaa',
+                            string: '#ce9178',
+                            comment: '#6a9955',
+                            number: '#b5cea8',
+                            variable: '#9cdcfe',
+                            operator: '#d4d4d4',
+                            property: '#9cdcfe'
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['"Fira Code"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body
+    class="bg-vsc-bg text-vsc-text font-sans h-screen flex flex-col overflow-hidden text-[13px] md:text-sm selection:bg-vsc-selection">
+
+    <!-- Title Bar -->
+    <div
+        class="h-[35px] w-full bg-vsc-titlebar flex items-center justify-between px-3 flex-none border-b border-vsc-border select-none z-30 relative hidden md:flex text-[12px]">
+        <!-- Left: Menu -->
+        <div class="flex items-center gap-4 text-vsc-text pl-2">
+            <div class="flex gap-0.5">
+                <span class="hover:bg-white/10 px-2 py-1 cursor-pointer rounded">File</span>
+                <span class="hover:bg-white/10 px-2 py-1 cursor-pointer rounded">Edit</span>
+                <span class="hover:bg-white/10 px-2 py-1 cursor-pointer rounded">Selection</span>
+                <span class="hover:bg-white/10 px-2 py-1 cursor-pointer rounded">View</span>
+                <span class="hover:bg-white/10 px-2 py-1 cursor-pointer rounded">Go</span>
+                <span class="hover:bg-white/10 px-2 py-1 cursor-pointer rounded">Run</span>
+                <span class="hover:bg-white/10 px-2 py-1 cursor-pointer rounded">...</span>
+            </div>
+        </div>
+
+        <!-- Center: Search Bar -->
+        <div class="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
+            <div class="flex items-center text-vsc-textDim hover:text-vsc-text cursor-pointer">
+                <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-vsc-border mr-4 opacity-50"></i>
+            </div>
+            <div
+                class="flex items-center bg-[#252526] border border-[#3c3c3c] hover:border-[#555] rounded-md px-16 py-[3px] text-vsc-text transition-colors cursor-text text-center min-w-[300px] justify-center text-xs">
+                <i data-lucide="search" class="w-3.5 h-3.5 mr-2 text-vsc-textDim"></i>
+                Souvik_Portfolio
+            </div>
+        </div>
+
+        <!-- Right: Window Controls -->
+        <div class="flex items-center gap-3 text-vsc-textDim">
+            <div class="flex border border-vsc-border rounded overflow-hidden mr-2">
+                <div class="px-1.5 py-0.5 hover:bg-white/10 border-r border-vsc-border cursor-pointer"><i
+                        data-lucide="sidebar" class="w-3.5 h-3.5"></i></div>
+                <div class="px-1.5 py-0.5 hover:bg-white/10 border-r border-vsc-border cursor-pointer"><i
+                        data-lucide="arrow-down-to-line" class="w-3.5 h-3.5 rotate-180"></i></div>
+                <div class="px-1.5 py-0.5 hover:bg-white/10 border-r border-vsc-border cursor-pointer"><i
+                        data-lucide="layout-panel-left" class="w-3.5 h-3.5"></i></div>
+                <div class="px-1.5 py-0.5 hover:bg-white/10 cursor-pointer"><i data-lucide="columns"
+                        class="w-3.5 h-3.5"></i></div>
+            </div>
+            <i data-lucide="minus" class="w-4 h-4 hover:text-white cursor-pointer px-1"></i>
+            <i data-lucide="square" class="w-3.5 h-3.5 hover:text-white cursor-pointer px-1"></i>
+            <i data-lucide="x"
+                class="w-4 h-4 hover:text-white cursor-pointer hover:bg-red-500 rounded transition-colors px-1"></i>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop"
+            class="absolute inset-0 bg-black/50 z-20 hidden md:hidden transition-opacity duration-300 opacity-0 pointer-events-none">
+        </div>
+
+        <!-- Activity Bar -->
+        <div class="w-12 bg-vsc-activity flex flex-col items-center py-2 flex-none z-30">
+            <div class="flex flex-col gap-4 w-full cursor-pointer">
+                <div class="w-full flex justify-center py-2 border-l-2 border-vsc-accent text-white" title="Explorer">
+                    <i data-lucide="files" class="w-[22px] h-[22px] opacity-100"></i>
+                </div>
+                <div class="w-full flex justify-center py-2 border-l-2 border-transparent text-vsc-textDim hover:text-white transition-colors"
+                    title="Search">
+                    <i data-lucide="search" class="w-[22px] h-[22px] opacity-80"></i>
+                </div>
+                <div class="w-full flex justify-center py-2 border-l-2 border-transparent text-vsc-textDim hover:text-white transition-colors"
+                    title="Source Control">
+                    <i data-lucide="git-merge" class="w-[22px] h-[22px] opacity-80"></i>
+                </div>
+                <div class="w-full flex justify-center py-2 border-l-2 border-transparent text-vsc-textDim hover:text-white transition-colors"
+                    title="Run and Debug">
+                    <i data-lucide="play-square" class="w-[22px] h-[22px] opacity-80"></i>
+                </div>
+                <div class="w-full flex justify-center py-2 border-l-2 border-transparent text-vsc-textDim hover:text-white transition-colors"
+                    title="Extensions">
+                    <i data-lucide="blocks" class="w-[22px] h-[22px] opacity-80"></i>
+                </div>
+            </div>
+            <div class="mt-auto flex flex-col gap-4 w-full cursor-pointer mb-2">
+                <div class="w-full flex justify-center py-2 border-l-2 border-transparent text-vsc-textDim hover:text-white transition-colors"
+                    title="Accounts">
+                    <i data-lucide="circle-user" class="w-[22px] h-[22px] opacity-80"></i>
+                </div>
+                <div class="w-full flex justify-center py-2 border-l-2 border-transparent text-vsc-textDim hover:text-white transition-colors"
+                    title="Manage">
+                    <i data-lucide="settings" class="w-[22px] h-[22px] opacity-80"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar / Explorer -->
+        <div id="sidebar"
+            class="w-64 bg-vsc-sidebar flex-none border-r border-vsc-border flex flex-col transition-all duration-300 absolute md:relative z-20 h-full left-12 md:left-auto -translate-x-full md:translate-x-0 overflow-hidden shadow-2xl md:shadow-none">
+            <div
+                class="p-3 text-[11px] tracking-wider font-semibold text-white flex justify-between items-center uppercase select-none">
+                <span>Explorer</span>
+                <div class="flex items-center gap-1.5 text-vsc-textDim hidden md:flex">
+                    <i data-lucide="more-horizontal" class="w-4 h-4 hover:text-white cursor-pointer opacity-80"></i>
+                </div>
+                <button id="close-sidebar" class="md:hidden hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto no-scrollbar">
+
+                <!-- Expanded Folder -->
+                <div
+                    class="text-[11px] font-bold text-white tracking-widest flex items-center cursor-pointer hover:bg-white/5 py-1.5 px-1 mb-0.5 select-none uppercase group">
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 mr-0.5"></i>
+                    PORTFOLIO
+                </div>
+
+                <ul class="flex flex-col text-[13px] pb-2" id="file-explorer">
+                    <!-- dynamically populated -->
+                </ul>
+
+                <!-- Collapsed Folders for visual matching -->
+                <div
+                    class="text-[11px] font-bold text-white tracking-widest flex items-center cursor-pointer hover:bg-white/5 py-1.5 px-1 mb-0.5 select-none uppercase opacity-80 border-t border-vsc-border">
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 mr-0.5"></i>
+                    OUTLINE
+                </div>
+                <div
+                    class="text-[11px] font-bold text-white tracking-widest flex items-center cursor-pointer hover:bg-white/5 py-1.5 px-1 mb-0.5 select-none uppercase opacity-80 border-t border-vsc-border">
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 mr-0.5"></i>
+                    TIMELINE
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Editor Area -->
+        <div class="flex-1 flex flex-col min-w-0 bg-vsc-bg relative">
+
+            <!-- Mobile Header (Visible only on mobile) -->
+            <div class="md:hidden flex items-center bg-vsc-tabArea px-3 py-2 border-b border-vsc-border">
+                <button id="mobile-menu-btn" class="text-vsc-textDim hover:text-white mr-3">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <div class="text-xs text-vsc-textDim truncate flex-1 flex items-center">
+                    <span id="mobile-current-file">Souvik_Portfolio</span>
+                </div>
+            </div>
+
+            <!-- Tabs Bar -->
+            <div class="bg-vsc-tabArea flex overflow-x-auto no-scrollbar border-b border-vsc-border select-none"
+                id="tabs-container">
+                <!-- dynamically populated Tabs -->
+            </div>
+
+            <!-- Editor Content -->
+            <div class="flex-1 overflow-auto bg-vsc-bg p-4 md:p-8 relative" id="editor-container">
+
+                <!-- Introduction / Empty State -->
+                <div id="empty-state"
+                    class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none hidden select-none pt-10">
+                    <div class="grid grid-cols-2 gap-x-12 gap-y-3 text-[13px] text-vsc-textDim opacity-80">
+                        <span class="text-right">Open Chat</span>
+                        <span class="font-bold tracking-widest text-[#666]">Ctrl + Alt + I</span>
+
+                        <span class="text-right">Show All Commands</span>
+                        <span class="font-bold tracking-widest text-[#666]">Ctrl + Shift + P</span>
+
+                        <span class="text-right">Go to File</span>
+                        <span class="font-bold tracking-widest text-[#666]">Ctrl + P</span>
+
+                        <span class="text-right">Find in Files</span>
+                        <span class="font-bold tracking-widest text-[#666]">Ctrl + Shift + F</span>
+                    </div>
+                </div>
+
+                <!-- about_me.md -->
+                <div class="file-content hidden opacity-0 transition-opacity duration-300" id="content-about_me.md">
+                    <div class="max-w-3xl font-mono text-[14px]">
+                        <div class="flex items-center gap-2 text-vsc-textDim mb-6 select-none">
+                            <span class="text-vsc-accent">#</span> about_me.md
+                        </div>
+                        <h1 class="text-3xl font-bold text-white mb-6 border-b border-vsc-border pb-2">Hi, I'm <span
+                                class="text-vsc-accent">Souvik Daw</span> 👋</h1>
+
+                        <div class="space-y-4 text-vsc-text">
+                            <p class="leading-relaxed">
+                                I am a <span class="text-code-string">Backend Developer</span> and <span
+                                    class="text-code-string">System Design enthusiast</span> with a deep passion for
+                                building scalable, resilient systems.
+                            </p>
+                            <p class="leading-relaxed">
+                                Currently focusing on <span class="text-code-keyword">DevOps</span> and <span
+                                    class="text-code-keyword">AI/ML</span> concepts to expand my full-lifecycle
+                                development capabilities.
+                            </p>
+
+                            <h2 class="text-xl font-semibold text-white mt-8 mb-4 border-b border-vsc-border pb-1">##
+                                Connect With Me</h2>
+                            <ul class="space-y-2 list-disc list-inside ml-2">
+                                <li><strong>Email:</strong> <a href="mailto:souvikdaw2000@gmail.com"
+                                        class="text-code-string hover:underline hover:text-vsc-accent transition-colors">souvikdaw2000@gmail.com</a>
+                                </li>
+                                <li><strong>Phone:</strong> <span class="text-code-number">+91 8910901595</span></li>
+                                <li><strong>GitHub:</strong> <a href="https://github.com/Souvik-Daw" target="_blank"
+                                        class="text-code-string hover:underline hover:text-vsc-accent transition-colors">Souvik-Daw</a>
+                                </li>
+                                <li><strong>LinkedIn:</strong> <a
+                                        href="https://www.linkedin.com/in/souvik-daw-8430b41a9/" target="_blank"
+                                        class="text-code-string hover:underline hover:text-vsc-accent transition-colors">in/souvik-daw</a>
+                                </li>
+                            </ul>
+
+                            <div
+                                class="mt-8 pt-6 border-t border-vsc-border border-dashed text-[11px] text-vsc-textDim italic opacity-60">
+                                This portfolio layout is inspired by the Visual Studio Code interface designed by
+                                Microsoft. This site is a personal project and is not affiliated with, endorsed by, or
+                                sponsored by Microsoft Corporation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- experience.ts -->
+                <div class="file-content hidden opacity-0 transition-opacity duration-300" id="content-experience.ts">
+                    <div class="max-w-4xl font-mono">
+                        <pre class="whitespace-pre-wrap">
+<span class="text-code-comment">// Professional Experience</span>
+
+<span class="text-code-keyword">interface</span> <span class="text-code-function">Experience</span> {
+  company: <span class="text-code-keyword">string</span>;
+  role: <span class="text-code-keyword">string</span>;
+  duration: <span class="text-code-keyword">string</span>;
+  highlights: <span class="text-code-keyword">string</span>[];
+}
+
+<span class="text-code-keyword">const</span> <span class="text-code-variable">experience</span>: <span class="text-code-function">Experience</span> = {
+  <span class="text-code-property">company</span>: <span class="text-code-string">"TCS"</span>,
+  <span class="text-code-property">role</span>: <span class="text-code-string">"Software Engineer"</span>,
+  <span class="text-code-property">duration</span>: <span class="text-code-string">"Aug 2021 - Present"</span>,
+  <span class="text-code-property">highlights</span>: [
+    <span class="text-code-string">"Built scalable backend services handling 50,000+ daily transactions"</span>,
+    <span class="text-code-string">"Developed REST APIs with Spring Boot"</span>,
+    <span class="text-code-string">"Optimized SQL queries and implemented Redis caching (40% latency reduction)"</span>,
+    <span class="text-code-string">"Migrated monolith to event-driven microservices using Kafka"</span>,
+    <span class="text-code-string">"Implemented monitoring using ELK Stack reducing MTTR"</span>
+  ]
+};
+
+<span class="text-code-keyword">export default</span> experience;
+</pre>
+                    </div>
+                </div>
+
+                <!-- projects.json -->
+                <div class="file-content hidden opacity-0 transition-opacity duration-300" id="content-projects.json">
+                    <div class="max-w-4xl font-mono">
+                        <pre class="whitespace-pre-wrap">
+{
+  <span class="text-code-property">"projects"</span>: [
+    {
+      <span class="text-code-property">"name"</span>: <span class="text-code-string">"Retail Demand Forecasting System"</span>,
+      <span class="text-code-property">"description"</span>: <span class="text-code-string">"AI-powered forecasting pipeline."</span>,
+      <span class="text-code-property">"stack"</span>: [
+        <span class="text-code-string">"XGBoost"</span>, <span class="text-code-string">"LSTM"</span>, <span class="text-code-string">"AWS SageMaker"</span>, <span class="text-code-string">"S3"</span>, <span class="text-code-string">"FastAPI"</span>
+      ],
+      <span class="text-code-property">"github"</span>: <span class="text-code-string">"<a href='https://github.com/Souvik-Daw' target='_blank' class='hover:underline'>https://github.com/Souvik-Daw</a>"</span>
+    },
+    {
+      <span class="text-code-property">"name"</span>: <span class="text-code-string">"Self-Healing SRE Agent"</span>,
+      <span class="text-code-property">"description"</span>: <span class="text-code-string">"RAG powered incident analysis."</span>,
+      <span class="text-code-property">"stack"</span>: [
+        <span class="text-code-string">"LangGraph"</span>, <span class="text-code-string">"Llama 3"</span>, <span class="text-code-string">"Vector Memory"</span>, <span class="text-code-string">"RAG"</span>
+      ],
+      <span class="text-code-property">"github"</span>: <span class="text-code-string">"<a href='https://github.com/Souvik-Daw' target='_blank' class='hover:underline'>https://github.com/Souvik-Daw</a>"</span>
+    }
+  ]
+}
+</pre>
+                    </div>
+                </div>
+
+                <!-- skills.yml -->
+                <div class="file-content hidden opacity-0 transition-opacity duration-300" id="content-skills.yml">
+                    <div class="max-w-4xl font-mono">
+                        <pre class="whitespace-pre-wrap">
+<span class="text-code-keyword">backend:</span>
+  - Spring Boot
+  - Microservices
+  - PostgreSQL
+  - Kafka
+
+<span class="text-code-keyword">ai_ml:</span>
+  - Python
+  - TensorFlow
+  - LangChain
+  - LangGraph
+  - LangSmith
+
+<span class="text-code-keyword">devops:</span>
+  - AWS
+  - Docker
+  - Kubernetes
+  - GitHub Actions
+  - SageMaker
+
+<span class="text-code-keyword">other:</span>
+  - System Design
+  - Linux
+  - Caching
+  - Multithreading
+</pre>
+                    </div>
+                </div>
+
+                <!-- education.txt -->
+                <div class="file-content hidden opacity-0 transition-opacity duration-300" id="content-education.txt">
+                    <div class="max-w-4xl text-vsc-text font-mono text-[14px]">
+                        <pre class="whitespace-pre-wrap leading-loose">
+Master's in Computer Applications
+Sastra University
+GPA: 8.59
+
+Bachelor's in Computer Applications
+The Heritage Academy
+GPA: 8.86
+</pre>
+                    </div>
+                </div>
+
+                <!-- achievements.log -->
+                <div class="file-content hidden opacity-0 transition-opacity duration-300"
+                    id="content-achievements.log">
+                    <div class="max-w-4xl font-mono text-xs md:text-sm">
+                        <div id="terminal-achievements"></div>
+                    </div>
+                </div>
+
+                <!-- contact.sh -->
+                <div class="file-content hidden opacity-0 transition-opacity duration-300" id="content-contact.sh">
+                    <div class="max-w-4xl font-mono">
+                        <div id="terminal-contact"></div>
+                        <div class="mt-8 flex gap-4 opacity-0 transition-opacity duration-500" id="contact-buttons">
+                            <a href="mailto:souvikdaw2000@gmail.com"
+                                class="px-4 py-2 bg-vsc-accent text-white rounded hover:bg-blue-600 transition-colors flex items-center gap-2">
+                                <i data-lucide="mail" class="w-4 h-4"></i> Email Me
+                            </a>
+                            <a href="https://www.linkedin.com/in/souvik-daw-8430b41a9/" target="_blank"
+                                class="px-4 py-2 bg-[#0077b5] text-white rounded hover:bg-blue-700 transition-colors flex items-center gap-2">
+                                <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- resume.pdf -->
+                <div class="file-content hidden opacity-0 transition-opacity duration-300" id="content-resume.pdf">
+                    <div class="w-full h-full flex flex-col items-center justify-center">
+                        <i data-lucide="file-text" class="w-24 h-24 text-vsc-textDim mb-6"></i>
+                        <h2 class="text-2xl font-bold mb-2">Resume.pdf</h2>
+                        <p class="text-vsc-textDim mb-6 text-center max-w-md">The document viewer is not supported for
+                            this file format within the workspace.</p>
+                        <a href="assets/resume.pdf" download
+                            class="px-6 py-3 bg-vsc-accent text-white rounded flex items-center gap-2 hover:bg-blue-600 transition-colors">
+                            <i data-lucide="download" class="w-5 h-5"></i> Download Resume
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Terminal Panel -->
+            <div id="terminal-panel"
+                class="bg-vsc-bg border-t border-vsc-border flex flex-col transition-all duration-300 h-0 w-full overflow-hidden absolute bottom-0 left-0 right-0 z-10">
+                <div
+                    class="flex items-center justify-between px-4 py-1 text-xs text-vsc-textDim uppercase border-b border-vsc-border bg-vsc-tabArea">
+                    <div class="flex gap-4">
+                        <span class="hover:text-white cursor-pointer px-1">Problems</span>
+                        <span
+                            class="hover:text-white cursor-pointer px-1 border-b border-vsc-accent text-white">Terminal</span>
+                        <span class="hover:text-white cursor-pointer px-1">Output</span>
+                    </div>
+                    <div>
+                        <button id="close-terminal-btn" class="hover:text-white"><i data-lucide="x"
+                                class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+                <div class="p-4 font-mono text-[13px] text-vsc-text flex-1 overflow-y-auto">
+                    <p class="text-code-comment">Welcome to Souvik's OS (V 1.0.0)</p>
+                    <p class="mt-1"><span class="text-[#00ff00]">souvik@portfolio</span>:<span
+                            class="text-[#007acc]">~</span>$ npm start system<span class="animate-pulse">_</span></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div
+        class="h-6 bg-vsc-accent flex items-center justify-between px-3 text-xs text-white z-20 select-none overflow-hidden flex-none">
+        <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1 hover:bg-white/20 px-1 rounded cursor-pointer transition-colors">
+                <i data-lucide="git-branch" class="w-3.5 h-3.5"></i> main
+            </span>
+            <span class="flex items-center gap-1 hover:bg-white/20 px-1 rounded cursor-pointer transition-colors"
+                id="toggle-terminal-status">
+                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> 0
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5 ml-1"></i> 0
+            </span>
+        </div>
+        <div class="flex items-center gap-4 hidden md:flex">
+            <span class="hover:bg-white/20 px-1 rounded cursor-pointer transition-colors">Ln 1, Col 1</span>
+            <span class="hover:bg-white/20 px-1 rounded cursor-pointer transition-colors">Spaces: 2</span>
+            <span class="hover:bg-white/20 px-1 rounded cursor-pointer transition-colors">UTF-8</span>
+            <span class="hover:bg-white/20 px-1 rounded cursor-pointer transition-colors">CRLF</span>
+            <span id="status-lang"
+                class="hover:bg-white/20 px-1 rounded cursor-pointer transition-colors">Markdown</span>
+            <span class="hover:bg-white/20 px-1 rounded cursor-pointer transition-colors">
+                <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+            </span>
+        </div>
+    </div>
+
+    <!-- Initialization scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
